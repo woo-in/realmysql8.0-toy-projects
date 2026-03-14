@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.0.3'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com'
+version = '0.0.1-SNAPSHOT'
+description = 'loanServer'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+
+    // 스프링 부트의 가장 기본적인 핵심 기능을 담은 스타터 (로그, 설정, 자동 구성 등)
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+// JDBC를 사용하여 데이터베이스와 통신하기 위한 기능을 제공
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+// 반복되는 코드(Getter, Setter, toString 등)를 어노테이션으로 자동 생성해주는 도구 (컴파일 시에만 사용)
+    compileOnly 'org.projectlombok:lombok'
+
+// MySQL 데이터베이스와 Java 애플리케이션을 연결해주는 드라이버 (실행 시에 필요)
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+// Lombok 어노테이션을 컴파일러가 인식할 수 있게 처리해주는 프로세서
+    annotationProcessor 'org.projectlombok:lombok'
+
+// 애플리케이션 테스트를 위한 스타터 (JUnit, Mockito, AssertJ 등 포함)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+// 테스트 실행을 위한 JUnit 플랫폼 런처 (테스트 실행 환경 설정)
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+// 스프링 컨테이너(Bean 관리, DI 등)의 핵심 기능을 제공 (보통 starter에 포함되어 있으나 명시적으로 추가됨)
+    implementation 'org.springframework:spring-context'
+
+// 데이터베이스 커넥션 풀(Connection Pool)을 관리하는 Tomcat JDBC 라이브러리
+    implementation 'org.apache.tomcat:tomcat-jdbc:10.1.19'
+
+// Spring MVC 를 활용한 웹 개발 및 내장 톰캣(Tomcat) 서버를 실행하기 위한 핵심 스타터
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+// 서버 사이드 자바 템플릿 엔진으로, HTML 내에서 동적으로 데이터를 렌더링할 때 사용
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
